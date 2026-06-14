@@ -21,9 +21,15 @@
 * Handled Exception là khi mình tự bọc nó trong cụm try-catch để trả ra một thông báo error. Khi sử dụng handled exception, NestJS sẽ không can thiệp và mọi lỗi thông báo tới người dùng cũng sẽ được bảo mật do có error. Unhandled Exception là khi chúng ta không sử dụng phương thức try-catch nữa và để NestJS can thiệp. Khi này Exception layer sẽ hoạt động và đóng vai trò như một lớp bảo mật để tránh bị rò rỉ source code tới client.
 * Global Exception Filter là phân biệt để thông báo lỗi một cách rõ ràng và có hai kiểu của global exception filter:
     + HttpException: Đây là khi chúng ta dự tính được trước lỗi xảy ra hoặc đề phòng cách dùng ứng dụng sai từ người dùng thì chúng ta sẽ viết trước thông báo lỗi một cách cụ thể để gửi tới client.
-    + Unrecognized Exception: Như cái tên thì đây là khi NestJS không thể xác định được lỗi xảy ra hoặc chúng ta không thể biết được một lỗi nằm ngoài dự tính thì unrecognized exception sẽ hoạt động. Thay vì trả về lỗi cụ thể như HttpException thì unrecognized exception sẽ thông báo gửi một lỗi chung chung theo một file JSON mặc định của NestJS là: '''{"statusCode": 500,"message": "Internal server error"}'''
+    + Unrecognized Exception: Như cái tên thì đây là khi NestJS không thể xác định được lỗi xảy ra hoặc chúng ta không thể biết được một lỗi nằm ngoài dự tính thì unrecognized exception sẽ hoạt động. Thay vì trả về lỗi cụ thể như HttpException thì unrecognized exception sẽ thông báo gửi một lỗi chung chung theo một file JSON mặc định của NestJS là: ``` {"statusCode": 500,"message": "Internal server error"} ```
 * Exceptions logging có thể hiểu dùng để ghi lại và gửi cho dev trên server và giúp dev cũng nhìn được lỗi. Theo như mặc định của NestJS thì exception filter không ghi lại những exceptions được tích hợp sẵn như HttpExceptions. NestJS có class IntrinsicException nên có thể phân chia được toàn bộ lỗi theo 2 nhóm:
     + NestJS coi những lỗi được tích hợp sẵn như HttpException là một flow hoàn toàn bình thường của ứng dụng và sẽ không gửi log trên server. Có thể hiểu những lỗi xảy ra bởi người dùng sẽ chỉ được thông báo cho người dùng để người dùng sửa lại và hệ thống vẫn không bị hỏng nên sẽ không logging những lỗi này trên server.
     + Những lỗi bất thường mà làm hệ thống ứng dụng bị hỏng thì sẽ được logging trên server để dev có thể nhìn thấy và sửa ngay lập tức.
 Vậy nên có thể hiểu tại sao exception filter lại có exceptions logging là do nếu logging những lỗi do rất nhiều client dùng sai thì dev sẽ không thể tìm được ra lỗi nghiêm trọng, nguy hiểm tới server để mà sửa. Vì thế NestJS chọn giải pháp chỉ logging những lỗi nghiêm trọng gây nguy hiểm tới server lên console của dev còn những lỗi do client thì sẽ không logging ra và trả cục JSON lỗi về client để client tự sửa.
-* ArgumentHost
+* ArgumentHost có thể hiểu là một đối tượng tiện ích mạnh mẽ. ArgumentsHost có thể hoạt động trong mọi ngữ cảnh hay nói cách khác chúng ta có thể biến đổi thông báo lỗi và hoạt động trên mọi loại giao thức và framework.
+* Để có thể bắt được toàn bộ exception chưa được xử lý thì nên bỏ trống danh sách tham số của '@Catch()' decorator. Khi để trống '@Catch' như vậy thì NestJS sẽ hiểu là bất kỳ những lỗi gì kể cả HttpException hay unrecognized thì sẽ đưa hết exception filters để xử lý.
+
+## Pipes:
+* Pipe là một một class được chú thích bằng 'Injectable()' decorator, triển khai giao diện của PipeTransform.
+* Pipe có 2 kiểu dùng điển hình:
+    +
