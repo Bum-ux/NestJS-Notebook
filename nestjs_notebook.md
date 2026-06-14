@@ -27,9 +27,11 @@
     + Những lỗi bất thường mà làm hệ thống ứng dụng bị hỏng thì sẽ được logging trên server để dev có thể nhìn thấy và sửa ngay lập tức.
 Vậy nên có thể hiểu tại sao exception filter lại có exceptions logging là do nếu logging những lỗi do rất nhiều client dùng sai thì dev sẽ không thể tìm được ra lỗi nghiêm trọng, nguy hiểm tới server để mà sửa. Vì thế NestJS chọn giải pháp chỉ logging những lỗi nghiêm trọng gây nguy hiểm tới server lên console của dev còn những lỗi do client thì sẽ không logging ra và trả cục JSON lỗi về client để client tự sửa.
 * ArgumentHost có thể hiểu là một đối tượng tiện ích mạnh mẽ. ArgumentsHost có thể hoạt động trong mọi ngữ cảnh hay nói cách khác chúng ta có thể biến đổi thông báo lỗi và hoạt động trên mọi loại giao thức và framework.
-* Để có thể bắt được toàn bộ exception chưa được xử lý thì nên bỏ trống danh sách tham số của '@Catch()' decorator. Khi để trống '@Catch' như vậy thì NestJS sẽ hiểu là bất kỳ những lỗi gì kể cả HttpException hay unrecognized thì sẽ đưa hết exception filters để xử lý.
+* Để có thể bắt được toàn bộ exception chưa được xử lý thì nên bỏ trống danh sách tham số của `@Catch()` decorator. Khi để trống `@Catch` như vậy thì NestJS sẽ hiểu là bất kỳ những lỗi gì kể cả HttpException hay unrecognized thì sẽ đưa hết exception filters để xử lý.
 
 ## Pipes:
-* Pipe là một một class được chú thích bằng 'Injectable()' decorator, triển khai giao diện của PipeTransform.
+* Pipe là một một class được chú thích bằng `Injectable()` decorator, triển khai giao diện của PipeTransform.
 * Pipe có 2 kiểu dùng điển hình:
-    +
+    + Chuyển đổi: dùng để biến đổi dữ liệu đầu vào sang dạng mong muốn. Thay vì dùng cách chuyển đổi dữ liệu thủ công ở controller thì chúng ta sẽ dùng pipes để chuyển đổi.
+    + Xác thực: Đánh giá dữ liệu đầu vào và nếu hợp lệ thì chỉ cần truyền dữ liệu đó mà không thay đổi. Nếu không thì ném ra một thông báo lỗi tới client.
+* Vị trí của pipe đứng sau middleware và trước controller. Ngoài ra Pipes cũng chạy trong vùng exception.
